@@ -14,6 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -86,6 +87,24 @@ public class ProductServiceImpl implements ProductService{
     @Override
     public Page<ProductResponseDTO> searchProductByName(String name, Pageable pageable) {
         return productRepository.findByNameContainingIgnoreCase(name,pageable)
+                .map(mapper::toResponseDto);
+    }
+
+    @Override
+    public Page<ProductResponseDTO> searchBySku(String sku, Pageable pageable) {
+       return productRepository.findBySkuContainingIgnoreCase(sku, pageable)
+               .map(mapper::toResponseDto);
+    }
+
+    @Override
+    public Page<ProductResponseDTO> searchBySupplier(Long supplierId, Pageable pageable) {
+        return productRepository.findBySupplier_Id(supplierId, pageable)
+                .map(mapper::toResponseDto);
+    }
+
+    @Override
+    public Page<ProductResponseDTO> searchByPriceRange(BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
+        return productRepository.findByPriceBetween(minPrice, maxPrice, pageable)
                 .map(mapper::toResponseDto);
     }
 }

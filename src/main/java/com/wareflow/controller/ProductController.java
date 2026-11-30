@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -58,4 +59,23 @@ public class ProductController {
     {
         return ResponseEntity.ok(productService.searchProductByName(name, pageable));
     }
+
+    @GetMapping("/search/sku")
+    public ResponseEntity<Page<ProductResponseDTO>> searchBySku(@RequestParam String sku,Pageable pageable)
+    {
+        return ResponseEntity.ok(productService.searchBySku(sku, pageable));
+    }
+
+    @GetMapping("/search/supplier")
+    public ResponseEntity<Page<ProductResponseDTO>> searchBySupplier(@RequestParam Long supplierId,Pageable pageable)
+    {
+        return ResponseEntity.ok(productService.searchBySupplier(supplierId, pageable));
+    }
+
+    @GetMapping("/search/price")
+    public ResponseEntity<Page<ProductResponseDTO>> searchByPriceRange(@RequestParam BigDecimal minPrice,@RequestParam BigDecimal maxPrice,Pageable pageable)
+    {
+        return ResponseEntity.ok(productService.searchByPriceRange(minPrice, maxPrice, pageable));
+    }
+
 }
