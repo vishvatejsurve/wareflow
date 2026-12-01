@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -34,6 +35,6 @@ public class PurchaseOrder {
 
     private LocalDateTime receivedAt;
 
-    @OneToMany(mappedBy = "purchaseOrder")
-    private List<PurchaseOrderItem> purchaseOrderItems;
+    @OneToMany(mappedBy = "purchaseOrder", cascade = CascadeType.ALL)
+    private List<PurchaseOrderItem> purchaseOrderItems=new ArrayList<>();
 }

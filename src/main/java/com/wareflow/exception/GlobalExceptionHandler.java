@@ -117,4 +117,19 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(errorResponse);
     }
 
+    @ExceptionHandler(InvalidPurchaseOrderStatusException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidPurchaseOrderStatus(
+            InvalidPurchaseOrderStatusException ex) {
+
+        ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
+                HttpStatus.BAD_REQUEST.value(),
+                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                ex.getMessage(),
+                null
+        );
+
+        return ResponseEntity.badRequest().body(error);
+    }
+
 }

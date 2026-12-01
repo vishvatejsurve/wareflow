@@ -30,4 +30,7 @@ public class PurchaseOrderItem {
 
     @NotNull @Positive
     private BigDecimal unitPrice;
+
+    @Column(nullable = false)
+    private Integer receivedQuantity = 0;
 }

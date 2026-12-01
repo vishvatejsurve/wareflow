@@ -1,0 +1,21 @@
+package com.wareflow.dto;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.List;
+
+@Getter
+@Setter
+public class PurchaseOrderRequestDTO {
+
+    @NotNull
+    private Long supplierId;
+
+    @NotEmpty
+    @Valid
+    private List<PurchaseOrderItemRequestDTO> items;
+}
