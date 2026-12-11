@@ -1,4 +1,4 @@
-package com.wareflow.service;
+package com.wareflow.service.impl;
 
 import com.wareflow.dto.ProductRequestDTO;
 import com.wareflow.dto.ProductResponseDTO;
@@ -9,6 +9,7 @@ import com.wareflow.exception.SupplierNotFoundException;
 import com.wareflow.mapper.ProductMapper;
 import com.wareflow.repository.ProductRepository;
 import com.wareflow.repository.SupplierRepository;
+import com.wareflow.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,7 +21,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class ProductServiceImpl implements ProductService{
+public class ProductServiceImpl implements ProductService {
 
     private final ProductRepository productRepository;
     private final SupplierRepository supplierRepository;
@@ -55,7 +56,7 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public ProductResponseDTO updateProduct(Long id, ProductRequestDTO request) {
-        Product product = productRepository.findById(id).orElseThrow();
+        Product product = productRepository.findById(id).orElseThrow(()->new ProductNotFoundException("Product Not Found"));
 
 
         product.setSku(request.getSku());

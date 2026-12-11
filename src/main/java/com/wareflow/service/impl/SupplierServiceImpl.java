@@ -1,4 +1,4 @@
-package com.wareflow.service;
+package com.wareflow.service.impl;
 
 import com.wareflow.dto.SupplierRequestDTO;
 import com.wareflow.dto.SupplierResponseDTO;
@@ -6,6 +6,7 @@ import com.wareflow.entity.Supplier;
 import com.wareflow.exception.SupplierNotFoundException;
 import com.wareflow.mapper.SupplierMapper;
 import com.wareflow.repository.SupplierRepository;
+import com.wareflow.service.SupplierService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +14,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class SupplierServiceImpl implements SupplierService{
+public class SupplierServiceImpl implements SupplierService {
 
     private final SupplierRepository supplierRepository;
     private final SupplierMapper supplierMapper;

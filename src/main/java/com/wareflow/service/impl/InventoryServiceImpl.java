@@ -1,4 +1,4 @@
-package com.wareflow.service;
+package com.wareflow.service.impl;
 
 import com.wareflow.dto.InventoryRequestDTO;
 import com.wareflow.dto.InventoryTransactionResponseDTO;
@@ -10,6 +10,7 @@ import com.wareflow.exception.ProductNotFoundException;
 import com.wareflow.mapper.InventoryTransactionMapper;
 import com.wareflow.repository.InventoryTransactionRepository;
 import com.wareflow.repository.ProductRepository;
+import com.wareflow.service.InventoryService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class InventoryServiceImpl implements InventoryService{
+public class InventoryServiceImpl implements InventoryService {
 
     private final ProductRepository productRepository;
     private final InventoryTransactionRepository transactionRepository;

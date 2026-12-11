@@ -1,4 +1,4 @@
-package com.wareflow.service;
+package com.wareflow.service.impl;
 
 import com.wareflow.dto.*;
 import com.wareflow.entity.*;
@@ -12,6 +12,7 @@ import com.wareflow.repository.InventoryTransactionRepository;
 import com.wareflow.repository.ProductRepository;
 import com.wareflow.repository.PurchaseOrderRepository;
 import com.wareflow.repository.SupplierRepository;
+import com.wareflow.service.PurchaseOrderService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -28,7 +29,7 @@ import java.util.Set;
 @Service
 @RequiredArgsConstructor
 
-public class PurchaseOrderServiceImpl implements PurchaseOrderService{
+public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
     private final PurchaseOrderRepository purchaseOrderRepository;
     private final SupplierRepository supplierRepository;
