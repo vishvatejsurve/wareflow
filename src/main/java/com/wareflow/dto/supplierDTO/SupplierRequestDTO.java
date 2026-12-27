@@ -19,6 +19,9 @@ public class SupplierRequestDTO {
     @Email
     private String email;
 
+    @NotBlank
+    private String address;
+
     @Pattern(regexp = "^[0-9]{10}$", message = "Phone number must be exactly 10 digits")
     private String phone;
 }
