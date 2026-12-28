@@ -1,6 +1,11 @@
 package com.wareflow.service.impl;
 
-import com.wareflow.dto.*;
+import com.wareflow.dto.purchaseOrderDTO.PurchaseOrderRequestDTO;
+import com.wareflow.dto.purchaseOrderDTO.PurchaseOrderResponseDTO;
+import com.wareflow.dto.purchaseOrderItem.PurchaseOrderItemRequestDTO;
+import com.wareflow.dto.purchaseOrderItem.PurchaseOrderItemResponseDTO;
+import com.wareflow.dto.purchaseOrderReceive.PurchaseOrderReceiveItemDTO;
+import com.wareflow.dto.purchaseOrderReceive.PurchaseOrderReceiveRequestDTO;
 import com.wareflow.entity.*;
 import com.wareflow.enums.PurchaseOrderStatus;
 import com.wareflow.enums.TransactionType;
@@ -118,6 +123,15 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         return buildResponse(order);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<PurchaseOrderResponseDTO> getAllPurchaseOrders() {
+        return  purchaseOrderRepository.findAll()
+                .stream()
+                .map(this::buildResponse)
+                .toList();
+
+    }
 
 
     private PurchaseOrder findPurchaseOrder(Long orderId) {

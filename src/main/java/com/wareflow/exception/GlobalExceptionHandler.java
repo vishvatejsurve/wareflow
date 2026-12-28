@@ -132,4 +132,15 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(error);
     }
 
+    @ExceptionHandler(UserNameNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleUserNotFoundException(UserNameNotFoundException ex,HttpServletRequest request)
+    {
+        ErrorResponse error=buildErrorResponse
+                (HttpStatus.NOT_FOUND,
+                        ex.getMessage(),
+                        request.getRequestURI()
+                );
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
 }

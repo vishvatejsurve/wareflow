@@ -1,4 +1,4 @@
-package com.wareflow.dto;
+package com.wareflow.dto.supplierDTO;
 
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;

@@ -1,7 +1,7 @@
 package com.wareflow.service;
 
-import com.wareflow.dto.InventoryRequestDTO;
-import com.wareflow.dto.InventoryTransactionResponseDTO;
+import com.wareflow.dto.inventoryDTO.InventoryRequestDTO;
+import com.wareflow.dto.inventoryDTO.InventoryTransactionResponseDTO;
 import com.wareflow.enums.TransactionType;
 
 import java.util.List;

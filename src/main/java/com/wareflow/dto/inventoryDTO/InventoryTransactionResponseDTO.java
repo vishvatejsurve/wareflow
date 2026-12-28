@@ -1,4 +1,4 @@
-package com.wareflow.dto;
+package com.wareflow.dto.inventoryDTO;
 
 import com.wareflow.enums.TransactionType;
 import lombok.Getter;

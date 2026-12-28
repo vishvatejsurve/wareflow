@@ -1,4 +1,4 @@
-package com.wareflow.dto;
+package com.wareflow.dto.purchaseOrderItem;
 
 
 import jakarta.validation.constraints.DecimalMin;

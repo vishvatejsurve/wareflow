@@ -1,7 +1,7 @@
 package com.wareflow.mapper;
 
-import com.wareflow.dto.PurchaseOrderItemResponseDTO;
-import com.wareflow.dto.PurchaseOrderResponseDTO;
+import com.wareflow.dto.purchaseOrderItem.PurchaseOrderItemResponseDTO;
+import com.wareflow.dto.purchaseOrderDTO.PurchaseOrderResponseDTO;
 import com.wareflow.entity.PurchaseOrder;
 import com.wareflow.entity.PurchaseOrderItem;
 import org.mapstruct.Mapper;

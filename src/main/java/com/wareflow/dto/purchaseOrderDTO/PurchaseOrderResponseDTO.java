@@ -1,5 +1,6 @@
-package com.wareflow.dto;
+package com.wareflow.dto.purchaseOrderDTO;
 
+import com.wareflow.dto.purchaseOrderItem.PurchaseOrderItemResponseDTO;
 import com.wareflow.enums.PurchaseOrderStatus;
 import lombok.Getter;
 import lombok.Setter;

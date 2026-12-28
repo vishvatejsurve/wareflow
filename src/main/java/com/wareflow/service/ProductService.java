@@ -1,9 +1,8 @@
 package com.wareflow.service;
 
 
-import com.wareflow.dto.ProductRequestDTO;
-import com.wareflow.dto.ProductResponseDTO;
-import com.wareflow.entity.Product;
+import com.wareflow.dto.productDTO.ProductRequestDTO;
+import com.wareflow.dto.productDTO.ProductResponseDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

@@ -1,7 +1,7 @@
 package com.wareflow.service.impl;
 
-import com.wareflow.dto.ProductRequestDTO;
-import com.wareflow.dto.ProductResponseDTO;
+import com.wareflow.dto.productDTO.ProductRequestDTO;
+import com.wareflow.dto.productDTO.ProductResponseDTO;
 import com.wareflow.entity.Product;
 import com.wareflow.entity.Supplier;
 import com.wareflow.exception.ProductNotFoundException;

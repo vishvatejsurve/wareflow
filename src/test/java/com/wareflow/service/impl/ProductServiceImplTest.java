@@ -1,7 +1,7 @@
 package com.wareflow.service.impl;
 
-import com.wareflow.dto.ProductRequestDTO;
-import com.wareflow.dto.ProductResponseDTO;
+import com.wareflow.dto.productDTO.ProductRequestDTO;
+import com.wareflow.dto.productDTO.ProductResponseDTO;
 import com.wareflow.entity.Product;
 import com.wareflow.entity.Supplier;
 import com.wareflow.exception.ProductNotFoundException;
@@ -22,7 +22,6 @@ import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -167,7 +166,7 @@ public class ProductServiceImplTest {
         when(productRepository.findById(99L))
                 .thenReturn(Optional.empty());
 
-        assertThrows(NoSuchElementException.class, () -> {
+        assertThrows(ProductNotFoundException.class, () -> {
             productService.updateProduct(99L, new ProductRequestDTO());
         });
 

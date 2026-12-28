@@ -1,12 +1,13 @@
 package com.wareflow.controller;
 
-import com.wareflow.dto.SupplierRequestDTO;
-import com.wareflow.dto.SupplierResponseDTO;
+import com.wareflow.dto.supplierDTO.SupplierRequestDTO;
+import com.wareflow.dto.supplierDTO.SupplierResponseDTO;
 import com.wareflow.service.SupplierService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,9 +15,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/suppliers")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 public class SupplierController {
     private final SupplierService supplierService;
 
+    @PreAuthorize("hasRole('ADMIN', 'MANAGER')")
     @PostMapping
     public ResponseEntity<SupplierResponseDTO> createSupplier(@RequestBody @Valid  SupplierRequestDTO requestDTO)
     {
@@ -24,6 +27,7 @@ public class SupplierController {
         return ResponseEntity.status(HttpStatus.CREATED).body(supplier);
     }
 
+    @PreAuthorize("hasRole('ADMIN', 'MANAGER','STAFF')")
     @GetMapping("/{id}")
     public ResponseEntity<SupplierResponseDTO> getSupplierById(@PathVariable Long id)
     {
@@ -31,6 +35,7 @@ public class SupplierController {
         return ResponseEntity.status(HttpStatus.OK).body(supplierById);
     }
 
+    @PreAuthorize("hasRole('ADMIN', 'MANAGER','STAFF')")
     @GetMapping
     public ResponseEntity<List<SupplierResponseDTO>> getAllSupplier()
     {
@@ -38,6 +43,7 @@ public class SupplierController {
         return ResponseEntity.status(HttpStatus.OK).body(allSuppliers);
     }
 
+    @PreAuthorize("hasRole('ADMIN', 'MANAGER')")
     @PutMapping("/{id}")
     public ResponseEntity<SupplierResponseDTO> updateSupplier(@PathVariable Long id,@RequestBody @Valid SupplierRequestDTO supplierRequestDTO)
     {
@@ -46,6 +52,7 @@ public class SupplierController {
         return ResponseEntity.status(HttpStatus.OK).body(supplierResponseDTO);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteSupplier(@PathVariable Long id)
     {

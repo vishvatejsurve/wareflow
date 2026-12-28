@@ -1,8 +1,10 @@
 package com.wareflow.service;
 
-import com.wareflow.dto.PurchaseOrderReceiveRequestDTO;
-import com.wareflow.dto.PurchaseOrderRequestDTO;
-import com.wareflow.dto.PurchaseOrderResponseDTO;
+import com.wareflow.dto.purchaseOrderReceive.PurchaseOrderReceiveRequestDTO;
+import com.wareflow.dto.purchaseOrderDTO.PurchaseOrderRequestDTO;
+import com.wareflow.dto.purchaseOrderDTO.PurchaseOrderResponseDTO;
+
+import java.util.List;
 
 public interface PurchaseOrderService {
 
@@ -14,6 +16,8 @@ public interface PurchaseOrderService {
     );
 
     PurchaseOrderResponseDTO getPurchaseOrderById(Long orderId);
+
+    List<PurchaseOrderResponseDTO> getAllPurchaseOrders();
 
 
 }

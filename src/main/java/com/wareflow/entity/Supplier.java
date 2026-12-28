@@ -37,6 +37,9 @@ public class Supplier {
     @OneToMany(mappedBy = "supplier")
     private List<PurchaseOrder> purchaseOrders;
 
+    @NotBlank
+    private String Supplier;
+
     @PrePersist
     public  void  onCreate()
     {

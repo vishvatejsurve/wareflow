@@ -1,5 +1,6 @@
-package com.wareflow.dto;
+package com.wareflow.dto.purchaseOrderDTO;
 
+import com.wareflow.dto.purchaseOrderItem.PurchaseOrderItemRequestDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;

@@ -1,7 +1,7 @@
 package com.wareflow.service;
 
-import com.wareflow.dto.SupplierRequestDTO;
-import com.wareflow.dto.SupplierResponseDTO;
+import com.wareflow.dto.supplierDTO.SupplierRequestDTO;
+import com.wareflow.dto.supplierDTO.SupplierResponseDTO;
 
 import java.util.List;
 

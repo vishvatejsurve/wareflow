@@ -1,4 +1,4 @@
-package com.wareflow.dto;
+package com.wareflow.dto.inventoryDTO;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

@@ -1,7 +1,7 @@
 package com.wareflow.mapper;
 
-import com.wareflow.dto.InventoryRequestDTO;
-import com.wareflow.dto.InventoryTransactionResponseDTO;
+import com.wareflow.dto.inventoryDTO.InventoryRequestDTO;
+import com.wareflow.dto.inventoryDTO.InventoryTransactionResponseDTO;
 import com.wareflow.entity.InventoryTransaction;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

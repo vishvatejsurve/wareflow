@@ -1,4 +1,4 @@
-package com.wareflow.dto;
+package com.wareflow.dto.productDTO;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
