@@ -21,7 +21,7 @@ import java.math.BigDecimal;
 public class ProductController {
     private final ProductService productService;
 
-    @PreAuthorize("hasRole('ADMIN', 'MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     @PostMapping
     public ResponseEntity<ProductResponseDTO> createProduct(@RequestBody @Valid ProductRequestDTO productRequestDTO)
     {

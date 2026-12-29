@@ -19,7 +19,7 @@ import java.util.List;
 public class SupplierController {
     private final SupplierService supplierService;
 
-    @PreAuthorize("hasRole('ADMIN', 'MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     @PostMapping
     public ResponseEntity<SupplierResponseDTO> createSupplier(@RequestBody @Valid  SupplierRequestDTO requestDTO)
     {
@@ -27,7 +27,7 @@ public class SupplierController {
         return ResponseEntity.status(HttpStatus.CREATED).body(supplier);
     }
 
-    @PreAuthorize("hasRole('ADMIN', 'MANAGER','STAFF')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER','STAFF')")
     @GetMapping("/{id}")
     public ResponseEntity<SupplierResponseDTO> getSupplierById(@PathVariable Long id)
     {
@@ -35,7 +35,7 @@ public class SupplierController {
         return ResponseEntity.status(HttpStatus.OK).body(supplierById);
     }
 
-    @PreAuthorize("hasRole('ADMIN', 'MANAGER','STAFF')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER','STAFF')")
     @GetMapping
     public ResponseEntity<List<SupplierResponseDTO>> getAllSupplier()
     {
@@ -43,7 +43,7 @@ public class SupplierController {
         return ResponseEntity.status(HttpStatus.OK).body(allSuppliers);
     }
 
-    @PreAuthorize("hasRole('ADMIN', 'MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     @PutMapping("/{id}")
     public ResponseEntity<SupplierResponseDTO> updateSupplier(@PathVariable Long id,@RequestBody @Valid SupplierRequestDTO supplierRequestDTO)
     {
