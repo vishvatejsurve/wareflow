@@ -139,7 +139,6 @@ Wareflow/
 ## 🗺 Roadmap
 
 - Connect the Dashboard and Suppliers screens to live backend data
-- Restrict product updates to ADMIN and MANAGER
 
 ## 👤 Author
 
